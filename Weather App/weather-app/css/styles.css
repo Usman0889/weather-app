@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --board: #14181d;
+  --panel: #1b2027;
+  --tile: #21262e;
+  --tile-edge: rgba(255, 255, 255, 0.08);
+  --amber: #f2c14e;
+  --amber-dim: rgba(242, 193, 78, 0.55);
+  --ink: #ece9e2;
+  --ink-soft: #8a929c;
+  --cool: #4fb3a9;
+  --alert: #e2574c;
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--board);
+  background-image: radial-gradient(
+    circle at 50% -10%,
+    rgba(242, 193, 78, 0.06),
+    transparent 55%
+  );
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#board {
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--panel);
+  border: 1px solid var(--tile-edge);
+  border-radius: 6px;
+  padding: 1.75rem 1.75rem 2.25rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* -------------------------------- Header -------------------------------- */
+
+#board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.board-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+  margin: 0;
+}
+
+.unit-toggle {
+  display: flex;
+  border: 1px solid var(--tile-edge);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.unit-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background-color: transparent;
+  color: var(--ink-soft);
+  border: none;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.unit-btn.active {
+  background-color: var(--amber);
+  color: #24211a;
+  font-weight: 700;
+}
+
+/* --------------------------------- Form ---------------------------------- */
+
+#location-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+#location-input {
+  flex: 1;
+  background-color: var(--tile);
+  border: 1px solid var(--tile-edge);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  padding: 0.7rem 0.85rem;
+}
+
+#location-input::placeholder {
+  color: var(--ink-soft);
+}
+
+#location-input:focus {
+  outline: 2px solid var(--amber-dim);
+  outline-offset: 1px;
+}
+
+#search-btn {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  background-color: var(--amber);
+  color: #24211a;
+  border: none;
+  border-radius: 4px;
+  padding: 0 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#search-btn:hover {
+  background-color: #ffd873;
+}
+
+/* -------------------------------- Status --------------------------------- */
+
+#status-area:empty {
+  display: none;
+}
+
+.flap-loading {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.flap-loading-char {
+  animation: flap-flicker 1.1s ease-in-out infinite;
+}
+
+.flap-loading-char:nth-child(2n) {
+  animation-delay: 0.1s;
+}
+.flap-loading-char:nth-child(3n) {
+  animation-delay: 0.2s;
+}
+.flap-loading-char:nth-child(4n) {
+  animation-delay: 0.3s;
+}
+
+@keyframes flap-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+}
+
+.status-error {
+  font-family: var(--font-mono);
+  color: var(--alert);
+  background-color: rgba(226, 87, 76, 0.1);
+  border: 1px solid rgba(226, 87, 76, 0.35);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  text-align: center;
+}
+
+/* ----------------------------- Current panel ------------------------------ */
+
+.resolved-location {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+.current-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.current-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.current-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Split-flap character tiles, shared by the big temp readout and the
+   loading animation. */
+.flap-row {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.flap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  height: 3.4rem;
+  background-color: var(--tile);
+  border: 1px solid var(--tile-edge);
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--amber);
+  overflow: hidden;
+}
+
+.flap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.temp-flaps {
+  justify-content: center;
+}
+
+.conditions-text {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--ink);
+  margin: 0 0 1.25rem;
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--tile-edge);
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.3rem;
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cool);
+}
+
+/* ------------------------------ Forecast panel ----------------------------- */
+
+#forecast-panel {
+  margin-top: 1.75rem;
+}
+
+.panel-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.65rem;
+}
+
+.forecast-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: 3.2rem 2rem 1fr;
+  align-items: center;
+  gap: 0.85rem;
+  background-color: var(--tile);
+  border: 1px solid var(--tile-edge);
+  border-radius: 4px;
+  padding: 0.55rem 0.9rem;
+}
+
+.forecast-day {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.forecast-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--amber-dim);
+}
+
+.forecast-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.forecast-temps {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.forecast-max {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.forecast-min {
+  color: var(--ink-soft);
+}
+
+/* -------------------------------- Responsive -------------------------------- */
+
+@media (max-width: 480px) {
+  #board {
+    padding: 1.25rem 1.1rem 1.75rem;
+  }
+
+  .board-title {
+    font-size: 1.5rem;
+  }
+
+  .flap {
+    min-width: 1.9rem;
+    height: 2.7rem;
+    font-size: 1.7rem;
+  }
+
+  .forecast-row {
+    grid-template-columns: 2.6rem 1.6rem 1fr;
+    padding: 0.5rem 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-loading-char {
+    animation: none;
+  }
+}

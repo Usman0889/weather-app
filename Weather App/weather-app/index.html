@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weatherboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="board">
+    <header id="board-header">
+      <h1 class="board-title">WEATHERBOARD</h1>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" id="unit-f" class="unit-btn active" aria-pressed="true">&deg;F</button>
+        <button type="button" id="unit-c" class="unit-btn" aria-pressed="false">&deg;C</button>
+      </div>
+    </header>
+
+    <form id="location-form">
+      <label for="location-input" class="sr-only">City, zip, or address</label>
+      <input
+        id="location-input"
+        type="text"
+        name="location"
+        placeholder="Enter a city, zip, or address&hellip;"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="search-btn">GO</button>
+    </form>
+
+    <div id="status-area" aria-live="polite"></div>
+
+    <section id="current-panel" hidden>
+      <p id="resolved-location" class="resolved-location"></p>
+
+      <div class="current-main">
+        <div id="current-icon" class="current-icon"></div>
+        <div id="temp-flaps" class="flap-row temp-flaps"></div>
+      </div>
+
+      <p id="current-conditions" class="conditions-text"></p>
+
+      <dl class="stat-strip">
+        <div class="stat">
+          <dt>Feels like</dt>
+          <dd id="feelslike-stat">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Humidity</dt>
+          <dd id="humidity-stat">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Wind</dt>
+          <dd id="wind-stat">&mdash;</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="forecast-panel" hidden>
+      <p class="panel-eyebrow">5-day outlook</p>
+      <div id="forecast-rows" class="forecast-rows"></div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
